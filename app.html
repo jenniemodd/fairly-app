@@ -1,176 +1,345 @@
 <!doctype html>
-<html lang="en">
+<html lang="sv">
 
 <head>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/png" href="/fairly_favicon_pink.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fairly</title>
-  <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&family=Special+Gothic+Expanded+One&display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
     rel="stylesheet">
 </head>
 
 <body>
 
-  <!-- App container -->
-  <main class="app">
+  <div class="app-shell">
 
-    <!-- Header -->
-    <header class="app-header">
-      <h1>Fairly</h1>
-      <img src="/fairly_logotyp.jpg" alt="Fairly logotyp" class="app-logo" />
-    </header>
+    <!-- Sidomeny -->
+    <aside class="sidebar">
+      <a class="brand" href="./" aria-label="Fairly, till startsidan">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+        <span>fairly<span class="brand-dot">.</span></span>
+      </a>
 
-    <!-- Personer / inställningar -->
-    <section class="persons">
-      <h2>Lägg till personer</h2>
+      <p class="sidebar-label">MENY</p>
+      <nav class="side-nav" aria-label="Huvudnavigation">
+        <a class="nav-item" href="#persons">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 17h16" /><circle cx="9" cy="7" r="2" fill="currentColor" stroke="none" /><circle cx="16" cy="17" r="2" fill="currentColor" stroke="none" /></svg>
+          <span>Personer</span>
+        </a>
+        <a class="nav-item" href="#add-expense">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          <span>Lägg till utgift</span>
+        </a>
+        <a class="nav-item" href="#budget-posts">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21V3Z" /><path d="M9 8h6M9 12h6" /></svg>
+          <span>Utgifter</span>
+        </a>
+        <a class="nav-item" href="#summary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>
+          <span>Sammanställning</span>
+        </a>
+      </nav>
 
-      <div class="person-cards">
-
-        <div class="person-card">
-          <h3>Person A</h3>
-          <label>
-            Namn
-            <input type="text" id="personA-name" />
-          </label>
-          <label>
-            Inkomst
-            <input type="number" id="personA-income" />
-          </label>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <div class="note-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.6c0 4.2-8.8 10.4-8.8 10.4S3.2 12.8 3.2 8.6a4.5 4.5 0 0 1 8.8-1.3 4.5 4.5 0 0 1 8.8 1.3Z" /></svg>
+          </div>
+          <p>Det är lättare när man gör det <em>tillsammans.</em></p>
+          <span>En lite enklare vardag, varje dag.</span>
         </div>
-
-        <div class="person-card">
-          <h3>Person B</h3>
-          <label>
-            Namn
-            <input type="text" id="personB-name" />
-          </label>
-          <label>
-            Inkomst
-            <input type="number" id="personB-income" />
-          </label>
-        </div>
-
       </div>
-    </section>
+    </aside>
 
-    <!-- Lägg till utgift -->
-    <section class="add-expense">
-      <h2>Lägg till utgift</h2>
+    <!-- Huvudinnehåll -->
+    <main class="main-content" id="top">
 
-      <form id="expense-form">
-        <label>
-          Belopp
-          <input type="number" id="expense-amount" required />
-        </label>
+      <header class="topbar">
+        <nav class="breadcrumb" aria-label="Brödsmulor">
+          <a href="./">Startsida</a>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+          <strong aria-current="page">Översikt</strong>
+        </nav>
+        <a href="./" class="button-secondary">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6" /></svg>
+          Till startsidan
+        </a>
+      </header>
 
-        <label>
-          Beskrivning
-          <input type="text" id="expense-description" required />
-        </label>
+      <div class="page-content">
 
-        <label>
-          Kategori
-          <select id="expense-category">
-            <option value="">Välj kategori</option>
-            <!-- Renderas via JavaScript -->
-          </select>
-        </label>
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">ER EKONOMI, PÅ ERT SÄTT</p>
+            <h1>Hej, välkomna till Fairly</h1>
+            <p class="heading-description">
+              Här är er gemensamma överblick. Enkelt och rättvist, precis som det ska vara.
+            </p>
+          </div>
+        </div>
 
-        <fieldset class="radio-group">
-          <legend>Vem betalade?</legend>
-          <label class="radio-option">
-            <input type="radio" name="paidBy" value="A" />
-            <span id="radio-personA">Person A</span>
-          </label>
+        <!-- Personer / inställningar -->
+        <section class="content-card settings-card persons" id="persons">
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow">GÖR DET TILL ERT</p>
+              <h2>Lägg till personer</h2>
+            </div>
+            <span class="card-heading-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 17h16" /><circle cx="9" cy="7" r="2" fill="currentColor" stroke="none" /><circle cx="16" cy="17" r="2" fill="currentColor" stroke="none" /></svg>
+            </span>
+          </div>
 
-          <label class="radio-option">
-            <input type="radio" name="paidBy" value="B" />
-            <span id="radio-personB">Person B</span>
-          </label>
+          <div class="person-cards">
+            <div class="person-card">
+              <h3><span class="person-dot person-dot-a"></span><span data-person-name="A">Person A</span></h3>
+              <label class="field">
+                <span>Namn</span>
+                <input type="text" id="personA-name" placeholder="T.ex. Anna" />
+              </label>
+              <label class="field">
+                <span>Inkomst</span>
+                <span class="input-suffix">
+                  <input type="number" id="personA-income" placeholder="0" />
+                  <span>kr</span>
+                </span>
+              </label>
+            </div>
 
-        </fieldset>
+            <div class="person-card">
+              <h3><span class="person-dot person-dot-b"></span><span data-person-name="B">Person B</span></h3>
+              <label class="field">
+                <span>Namn</span>
+                <input type="text" id="personB-name" placeholder="T.ex. Erik" />
+              </label>
+              <label class="field">
+                <span>Inkomst</span>
+                <span class="input-suffix">
+                  <input type="number" id="personB-income" placeholder="0" />
+                  <span>kr</span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </section>
 
+        <div class="two-col">
 
-        <button type="submit">Lägg till</button>
-      </form>
-    </section>
+          <!-- Lägg till utgift -->
+          <section class="content-card settings-card add-expense" id="add-expense">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow">NY UTGIFT</p>
+                <h2>Lägg till utgift</h2>
+              </div>
+              <span class="card-heading-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14" /></svg>
+              </span>
+            </div>
 
-    <!-- Budgetposter -->
-    <section class="budget-posts">
-      <h2>Sammanlagda utgifter</h2>
+            <form id="expense-form" class="modal-form">
+              <label class="field">
+                <span>Belopp</span>
+                <span class="input-suffix">
+                  <input type="number" id="expense-amount" placeholder="0" required />
+                  <span>kr</span>
+                </span>
+              </label>
 
-      <ul id="posts-list">
-        <!-- Renderas via JavaScript -->
-      </ul>
-    </section>
+              <label class="field">
+                <span>Beskrivning</span>
+                <input type="text" id="expense-description" placeholder="T.ex. Veckohandling" required />
+              </label>
 
-    <!-- Sammanställning -->
-    <section class="summary">
-      <h2>Sammanställning</h2>
+              <label class="field">
+                <span>Kategori</span>
+                <select id="expense-category">
+                  <option value="">Välj kategori</option>
+                  <!-- Renderas via JavaScript -->
+                </select>
+              </label>
 
-      <p>Totala inkomster: <span id="total-income">0 kr</span></p>
-      <p>Totala utgifter: <span id="total-expense">0 kr</span></p>
+              <fieldset class="payer-field radio-group">
+                <legend>Vem betalade?</legend>
+                <div class="payer-options">
+                  <label class="payer-option radio-option">
+                    <input type="radio" name="paidBy" value="A" required />
+                    <span id="radio-personA" data-person-name="A">Person A</span>
+                  </label>
+                  <label class="payer-option radio-option">
+                    <input type="radio" name="paidBy" value="B" />
+                    <span id="radio-personB" data-person-name="B">Person B</span>
+                  </label>
+                </div>
+              </fieldset>
 
-      <p class="balance">
-        Balans: <span id="balance-amount">0 kr</span>
-      </p>
+              <button type="submit" class="button-primary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                Lägg till
+              </button>
+            </form>
+          </section>
 
-      <hr />
+          <!-- Budgetposter -->
+          <section class="content-card recent-card budget-posts" id="budget-posts">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">ALLA TRANSAKTIONER</p>
+                <h2>Sammanlagda utgifter</h2>
+              </div>
+              <span class="card-heading-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21V3Z" /><path d="M9 8h6M9 12h6" /></svg>
+              </span>
+            </div>
 
-     <p>Total utgift <span id="personA-label">Person A</span><span id="personA-total">0 kr</span></p>
-<p>Total utgift <span id="personB-label">Person B</span><span id="personB-total">0 kr</span></p>
+            <!-- Poster renderas via JavaScript -->
+            <ul id="posts-list" class="recent-list"></ul>
+            <p class="empty-state">Inga utgifter ännu. Lägg till er första!</p>
+          </section>
 
-   <div id="percentage-container">
-  <label>
-    Hur stor del ska <span id="personA-label-2">Person A</span> betala?
-  </label>
+        </div>
 
-  <div class="percentage-box">
-    <input type="number" id="split-percentage" value="50" min="0" max="100" />
-    <span>%</span>
+        <!-- Sammanställning -->
+        <section class="summary" id="summary" aria-labelledby="summary-title">
+
+          <div class="overview-top-grid">
+
+            <!-- Resultat (hero) -->
+            <div class="hero-card">
+              <div class="hero-decor hero-decor-one"></div>
+              <div class="hero-decor hero-decor-two"></div>
+              <div class="hero-content">
+                <span class="hero-kicker"><span class="kicker-dot"></span> LÄGET JUST NU</span>
+                <h2 id="summary-title">Sammanställning</h2>
+
+                <p class="resultat-headline">Resultat:</p>
+                <p class="result" id="settlement-result">
+                  <!-- Swish-resultat via JS -->
+                </p>
+
+                <div class="hero-bottom">
+                  <div class="remaining-block">
+                    <p class="remaining">Kvar efter utgifter:</p>
+                    <p class="remaining-values">
+                      <span id="personA-remaining">0</span>
+                      <span id="personB-remaining">0</span>
+                    </p>
+                  </div>
+                  <span class="hero-heart" aria-hidden="true">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.6c0 4.2-8.8 10.4-8.8 10.4S3.2 12.8 3.2 8.6a4.5 4.5 0 0 1 8.8-1.3 4.5 4.5 0 0 1 8.8 1.3Z" /></svg>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Så ligger ni till -->
+            <div class="balance-card">
+              <div class="card-heading">
+                <div>
+                  <p class="eyebrow">EN SNABB ÖVERBLICK</p>
+                  <h2>Så ligger ni till</h2>
+                </div>
+                <span class="card-heading-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3" /><path d="M16 12h5M3 9h18" /></svg>
+                </span>
+              </div>
+
+              <div class="balance-rows">
+                <p class="balance-person">
+                  <span class="balance-person-label">
+                    <span class="person-dot person-dot-a"></span>
+                    <strong id="personA-label" data-person-name="A">Person A</strong>
+                    <span>har betalat</span>
+                  </span>
+                  <strong id="personA-total">0 kr</strong>
+                </p>
+                <p class="balance-person">
+                  <span class="balance-person-label">
+                    <span class="person-dot person-dot-b"></span>
+                    <strong id="personB-label" data-person-name="B">Person B</strong>
+                    <span>har betalat</span>
+                  </span>
+                  <strong id="personB-total">0 kr</strong>
+                </p>
+              </div>
+
+              <div class="balance-footer">
+                <span>Balans</span>
+                <strong id="balance-amount">0 kr</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Nyckeltal -->
+          <div class="stat-grid">
+            <div class="stat-card">
+              <span class="stat-icon stat-purple" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3" /><path d="M16 12h5M3 9h18" /></svg>
+              </span>
+              <div>
+                <span>Totala inkomster</span>
+                <strong id="total-income">0 kr</strong>
+              </div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon stat-cream" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21V3Z" /><path d="M9 8h6M9 12h6" /></svg>
+              </span>
+              <div>
+                <span>Totala utgifter</span>
+                <strong id="total-expense">0 kr</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fördelning -->
+          <div class="content-card settings-card split-card">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow">DIN FAIRLY-FÖRDELNING</p>
+                <h2>Hur vill ni dela?</h2>
+              </div>
+              <span class="card-heading-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6L12 3ZM19 17l.7 1.3L21 19l-1.3.7L19 21l-.7-1.3L17 19l1.3-.7L19 17ZM5 15l.8 1.2L7 17l-1.2.8L5 19l-.8-1.2L3 17l1.2-.8L5 15Z" /></svg>
+              </span>
+            </div>
+
+            <div class="split-modes">
+              <label class="split-option split-preset">
+                <input type="radio" name="splitMode" value="percentage" checked>
+                <span>Procentfördelning<small>Ni väljer själva andelen</small></span>
+              </label>
+              <label class="split-option split-preset">
+                <input type="radio" name="splitMode" value="equalIncome">
+                <span>Lika mycket kvar<small>Baserat på individuell inkomst</small></span>
+              </label>
+            </div>
+
+            <div id="percentage-container">
+              <div class="split-adjust">
+                <label for="split-percentage">
+                  Hur stor del ska <span id="personA-label-2" data-person-name="A">Person A</span> betala?
+                </label>
+                <div class="percentage-box input-suffix">
+                  <input type="number" id="split-percentage" value="50" min="0" max="100" />
+                  <span>%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="app-footer">
+          <p>Copyright @Jennie Modd</p>
+        </footer>
+      </div>
+    </main>
   </div>
-</div>
-     
-     
-      <div class="split-modes">
 
-  <label class="split-option">
-    <input type="radio" name="splitMode" value="percentage" checked>
-    Procentfördelning
-  </label>
-
-  <label class="split-option">
-    <input type="radio" name="splitMode" value="equalIncome">
-    Lika mycket kvar (baserat på individuell inkomst)
-  </label>
-
-</div>
-
-      <p class="resultat-headline">Resultat:</p>
-      <p class="result" id="settlement-result">
-        <!-- Swish-resultat via JS -->
-      </p>
-
-      <p class="remaining">
-        Kvar efter utgifter:
-      </p>
-      <p>
-        <span id="personA-remaining">0</span>
-        <span id="personB-remaining">0</span>
-      </p>
-    </section>
-
-
-    <footer class="app-footer">
-      <p>Copyright @Jennie Modd</p>
-    </footer>
-
-  </main>
   <script type="module" src="/src/main.ts"></script>
 </body>
 

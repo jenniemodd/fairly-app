@@ -225,26 +225,14 @@ const personANameInput =
 const personBNameInput =
   document.querySelector<HTMLInputElement>('#personB-name')!
 
-const radioPersonASpan =
-  document.querySelector<HTMLSpanElement>('#radio-personA')!
-
-const radioPersonBSpan =
-  document.querySelector<HTMLSpanElement>('#radio-personB')!
-
 const form =
   document.querySelector<HTMLFormElement>('#expense-form')!
 
 const ulElement =
   document.querySelector<HTMLUListElement>('#posts-list')!
 
-const personALabel =
-  document.querySelector<HTMLSpanElement>('#personA-label')!
-
-const personBLabel =
-  document.querySelector<HTMLSpanElement>('#personB-label')!
-
-const personALabel2 =
-  document.querySelector<HTMLSpanElement>('#personA-label-2')!
+// Index för den utgift vars belopp redigeras just nu (null = ingen)
+let editingIndex: number | null = null
 
 // ======================
 // HELPERS
@@ -252,8 +240,28 @@ const personALabel2 =
 
 const getPersonName = (person: 'A' | 'B') =>
   person === 'A'
-    ? personANameInput.value || 'Person A'
-    : personBNameInput.value || 'Person B'
+    ? personANameInput.value.trim() || 'Person A'
+    : personBNameInput.value.trim() || 'Person B'
+
+// Skriver ut namnen överallt där det står data-person-name="A" / "B"
+const updateNames = () => {
+  document
+    .querySelectorAll<HTMLElement>('[data-person-name]')
+    .forEach(el => {
+      el.textContent =
+        getPersonName(el.dataset.personName as 'A' | 'B')
+    })
+}
+
+// Gör text säker att stoppa in via innerHTML (namn skrivs av användaren)
+const escapeHtml = (text: string) => {
+  const div = document.createElement('div')
+  div.textContent = text
+  return div.innerHTML
+}
+
+const nameHtml = (person: 'A' | 'B') =>
+  `<strong>${escapeHtml(getPersonName(person))}</strong>`
 
 const calculateTotalExpenses = () =>
   expenses.reduce((sum, e) => sum + e.amount, 0)
@@ -290,16 +298,68 @@ const renderExpenses = () => {
     ? `${getCategoryLabel(expense.category)} – ${expense.description} (${getPersonName(expense.paidBy)})`
     : `${getCategoryLabel(expense.category)} (${getPersonName(expense.paidBy)})`
 
-    // Belopp
-    const amount = document.createElement('strong')
-    amount.textContent =
-      `${expense.amount.toLocaleString('sv-SE')} kr`
+    const isEditing = editingIndex === index
 
-    // Delete-knapp (DU SAKNADE DENNA)
+    // Belopp – antingen text eller ett redigerbart fält
+    let amount: HTMLElement
+
+    if (isEditing) {
+      const amountInput = document.createElement('input')
+      amountInput.type = 'number'
+      amountInput.min = '0'
+      amountInput.step = 'any'
+      amountInput.value = String(expense.amount)
+      amountInput.className = 'amount-edit-input'
+      amountInput.setAttribute('aria-label', 'Nytt belopp')
+
+      amountInput.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+          event.preventDefault()
+          saveEditedAmount(index, amountInput.value)
+        } else if (event.key === 'Escape') {
+          cancelEditing()
+        }
+      })
+
+      // Klickar man utanför sparas beloppet
+      amountInput.addEventListener('blur', () => {
+        saveEditedAmount(index, amountInput.value)
+      })
+
+      amount = amountInput
+    } else {
+      amount = document.createElement('strong')
+      amount.textContent =
+        `${expense.amount.toLocaleString('sv-SE')} kr`
+    }
+
+    // Redigera / Spara-knapp
+    const editButton = document.createElement('button')
+    editButton.type = 'button'
+    editButton.className = 'edit-button'
+    editButton.textContent = isEditing ? 'Spara' : 'Redigera'
+
+    // Hindra att fältet tappar fokus (blur) innan klicket hinner registreras
+    editButton.addEventListener('mousedown', (event) => {
+      if (isEditing) event.preventDefault()
+    })
+
+    editButton.addEventListener('click', () => {
+      if (isEditing) {
+        saveEditedAmount(index, (amount as HTMLInputElement).value)
+      } else {
+        startEditing(index)
+      }
+    })
+
+    // Delete-knapp
     const deleteButton = document.createElement('button')
+    deleteButton.type = 'button'
+    deleteButton.className = 'delete-button'
     deleteButton.textContent = 'Ta bort'
 
     deleteButton.addEventListener('click', () => {
+      editingIndex = null
       expenses.splice(index, 1)
       saveExpenses()
       renderExpenses()
@@ -309,10 +369,47 @@ const renderExpenses = () => {
     // Lägg in allt i li
     li.appendChild(left)
     li.appendChild(amount)
+    li.appendChild(editButton)
     li.appendChild(deleteButton)
 
     ulElement.appendChild(li)
   })
+
+  // Sätt fokus i beloppsfältet när man börjar redigera
+  const editInput =
+    ulElement.querySelector<HTMLInputElement>('.amount-edit-input')
+  editInput?.focus()
+  editInput?.select()
+}
+
+// ======================
+// REDIGERA BELOPP
+// ======================
+
+const startEditing = (index: number) => {
+  editingIndex = index
+  renderExpenses()
+}
+
+const cancelEditing = () => {
+  editingIndex = null
+  renderExpenses()
+}
+
+const saveEditedAmount = (index: number, value: string) => {
+  // Redan sparad (t.ex. Enter följt av blur) – gör inget
+  if (editingIndex !== index) return
+
+  const newAmount = Number(value)
+
+  if (value.trim() !== '' && Number.isFinite(newAmount) && newAmount >= 0) {
+    expenses[index].amount = newAmount
+    saveExpenses()
+  }
+
+  editingIndex = null
+  renderExpenses()
+  updateSummary()
 }
 
 // ======================
@@ -384,11 +481,11 @@ const updateSummary = () => {
 
     if (diffA > 0) {
       settlementResultEl.innerHTML =
-        `<strong>${getPersonName('A')}</strong> ska swisha <strong>${getPersonName('B')}</strong> ${Math.round(diffA).toLocaleString('sv-SE')} kr`
+        `${nameHtml('A')} ska swisha ${nameHtml('B')} ${Math.round(diffA).toLocaleString('sv-SE')} kr`
     }
     else if (diffB > 0) {
       settlementResultEl.innerHTML =
-        `<strong>${getPersonName('B')}</strong> ska swisha <strong>${getPersonName('A')}</strong> ${Math.round(diffB).toLocaleString('sv-SE')} kr`
+        `${nameHtml('B')} ska swisha ${nameHtml('A')} ${Math.round(diffB).toLocaleString('sv-SE')} kr`
     }
     else {
       settlementResultEl.textContent =
@@ -431,11 +528,11 @@ const updateSummary = () => {
 
   if (diffA > 0) {
     settlementResultEl.innerHTML =
-      `<strong>${getPersonName('B')}</strong> ska swisha <strong>${getPersonName('A')}</strong> ${Math.round(diffA).toLocaleString('sv-SE')} kr`
+      `${nameHtml('B')} ska swisha ${nameHtml('A')} ${Math.round(diffA).toLocaleString('sv-SE')} kr`
   }
   else if (diffB > 0) {
     settlementResultEl.innerHTML =
-      `<strong>${getPersonName('A')}</strong> ska swisha <strong>${getPersonName('B')}</strong> ${Math.round(diffB).toLocaleString('sv-SE')} kr`
+      `${nameHtml('A')} ska swisha ${nameHtml('B')} ${Math.round(diffB).toLocaleString('sv-SE')} kr`
   }
   else {
     settlementResultEl.textContent =
@@ -552,22 +649,16 @@ categories.expenses.forEach(category => {
   categoryInput.appendChild(option)
 })
 
-personANameInput.addEventListener('input', () => {
-  const name = getPersonName('A')
-  radioPersonASpan.textContent = name
-  personALabel.textContent = name
-  personALabel2.textContent = name
+// När ett namn ändras uppdateras det överallt på sidan
+const handleNameChange = () => {
+  updateNames()
   saveNames()
+  renderExpenses()
   updateSummary()
-})
+}
 
-personBNameInput.addEventListener('input', () => {
-  const name = getPersonName('B')
-  radioPersonBSpan.textContent = name
-  personBLabel.textContent = name
-  saveNames()
-  updateSummary()
-})
+personANameInput.addEventListener('input', handleNameChange)
+personBNameInput.addEventListener('input', handleNameChange)
 
 personAIncomeInput.addEventListener('input', () => {
   incomes.personA =
@@ -583,19 +674,22 @@ personBIncomeInput.addEventListener('input', () => {
   updateSummary()
 })
 
+// Visa procentrutan bara när "Procentfördelning" är vald
+const updatePercentageVisibility = () => {
+  const mode =
+    document.querySelector<HTMLInputElement>(
+      'input[name="splitMode"]:checked'
+    )!.value
+
+  percentageContainer.style.display =
+    mode === 'percentage'
+      ? 'block'
+      : 'none'
+}
+
 splitModeInputs.forEach(input => {
   input.addEventListener('change', () => {
-
-    const mode =
-      document.querySelector<HTMLInputElement>(
-        'input[name="splitMode"]:checked'
-      )!.value
-
-    percentageContainer.style.display =
-      mode === 'percentage'
-        ? 'block'
-        : 'none'
-
+    updatePercentageVisibility()
     saveSplitSettings()
     updateSummary()
   })
@@ -633,5 +727,7 @@ form.addEventListener('submit', (event) => {
 // ======================
 
 loadFromStorage()
+updatePercentageVisibility()
+updateNames()
 renderExpenses()
 updateSummary()
